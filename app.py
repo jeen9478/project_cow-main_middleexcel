@@ -542,23 +542,28 @@ def export_excel():
     wb = xlsxwriter.Workbook(output, {'in_memory': True})
     ws = wb.add_worksheet("Report")
 
-    # ฟอร์แมตหัวตารางและวันที่
-    header_fmt = wb.add_format({'bold': True, 'bg_color': '#DDEBF7'})
-    date_fmt   = wb.add_format({'num_format': 'yyyy-mm-dd hh:mm:ss'})
-    hi_fmt     = wb.add_format({'font_color': 'red', 'bold': True})
-    normal_fmt = wb.add_format({'font_color': 'green'})
+    # ---- ฟอร์แมตหัวตารางและวันที่ (จัดกลางทั้งหมด) ----
+    center_fmt = wb.add_format({'align': 'center', 'valign': 'vcenter'})
+    header_fmt = wb.add_format({'bold': True, 'bg_color': '#DDEBF7',
+                            'align': 'center', 'valign': 'vcenter'})
+    date_fmt   = wb.add_format({'num_format': 'yyyy-mm-dd hh:mm:ss',
+                            'align': 'center', 'valign': 'vcenter'})
+    hi_fmt     = wb.add_format({'font_color': 'red', 'bold': True,
+                            'align': 'center', 'valign': 'vcenter'})
+    normal_fmt = wb.add_format({'font_color': 'green',
+                            'align': 'center', 'valign': 'vcenter'})
 
     headers = ['ชื่อวัว', 'RFID', 'อุณหภูมิ (°C)', 'สถานะ', 'วันเวลา', 'เพศ', 'พันธุ์']
     for col, h in enumerate(headers):
         ws.write(0, col, h, header_fmt)
 
-    # ตั้งคอลัมน์ให้อ่านง่าย
-    ws.set_column(0, 0, 18)  # ชื่อวัว
-    ws.set_column(1, 1, 18)  # RFID
-    ws.set_column(2, 2, 14)  # อุณหภูมิ
-    ws.set_column(3, 3, 10)  # สถานะ
-    ws.set_column(4, 4, 20)  # วันเวลา
-    ws.set_column(5, 6, 14)  # เพศ/พันธุ์
+    # ---- ตั้งคอลัมน์ให้อ่านง่าย + จัดกลางเป็นค่าเริ่มต้นของคอลัมน์ ----
+    ws.set_column(0, 0, 18, center_fmt)  # ชื่อวัว
+    ws.set_column(1, 1, 18, center_fmt)  # RFID
+    ws.set_column(2, 2, 14, center_fmt)  # อุณหภูมิ
+    ws.set_column(3, 3, 10, center_fmt)  # สถานะ
+    ws.set_column(4, 4, 20, center_fmt)  # วันเวลา
+    ws.set_column(5, 6, 14, center_fmt)  # เพศ/พันธุ์
    
 
     ws.freeze_panes(1, 0)
